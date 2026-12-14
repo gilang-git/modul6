@@ -19,7 +19,7 @@ async function apiFetch(endpoint, options = {}) {
     headers,
   });
 
-  if (response.status === 401) {
+  if (response.status === 401 && token) {
     handleExpiredSession();
     throw new Error('Sesi berakhir, silakan login ulang.');
   }

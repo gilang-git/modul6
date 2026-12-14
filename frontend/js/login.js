@@ -1,18 +1,8 @@
 async function login(email, password) {
-  const response = await fetch(`${API_BASE_URL}/auth/login`, {
+  const result = await apiFetch('/auth/login', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({ email, password }),
   });
-
-  const result = await response.json();
-
-  if (!response.ok) {
-    const error = new Error(result.message || 'Login gagal');
-    error.status = response.status;
-    error.body = result;
-    throw error;
-  }
 
   localStorage.setItem('token', result.token);
   localStorage.setItem('userRole', result.user.role);
