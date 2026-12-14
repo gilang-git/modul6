@@ -1,0 +1,419 @@
+{
+  "info": {
+    "name": "WEB MODUL 5",
+    "description": "Pengujian Codelab 1-4 Modul 5. Jalankan berurutan dari atas ke bawah. Request login menyimpan token ke variable collection secara otomatis.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000/api" },
+    { "key": "user_email", "value": "user@gmail.com" },
+    { "key": "user_password", "value": "12345678" },
+    { "key": "user_token", "value": "" },
+    { "key": "admin_token", "value": "" },
+    { "key": "book_id", "value": "" },
+    { "key": "member_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "PUBLIC",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"User Biasa\",\n    \"email\": \"{{user_email}}\",\n    \"password\": \"{{user_password}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/auth/register",
+            "description": "Harapan: 201. Kirim ulang dengan email yang sama: 422."
+          }
+        },
+        {
+          "name": "Register dengan role admin (role diabaikan)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Coba Jadi Admin\",\n    \"email\": \"cobaadmin@gmail.com\",\n    \"password\": \"12345678\",\n    \"role\": \"admin\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/auth/register",
+            "description": "Harapan: 201, tetapi role di database tetap user."
+          }
+        },
+        {
+          "name": "Login salah password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"{{user_email}}\",\n    \"password\": \"salah\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/auth/login",
+            "description": "Harapan: 401."
+          }
+        },
+        {
+          "name": "GET books",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/books",
+            "description": "Harapan: 200 tanpa token."
+          }
+        },
+        {
+          "name": "GET book by id",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/books/{{book_id}}",
+            "description": "Harapan: 200 tanpa token. Jalankan setelah ADMIN > POST books agar book_id terisi."
+          }
+        }
+      ]
+    },
+    {
+      "name": "TANPA TOKEN",
+      "item": [
+        {
+          "name": "GET me tanpa token",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/auth/me",
+            "description": "Harapan: 401 Unauthenticated."
+          }
+        },
+        {
+          "name": "POST borrow-book tanpa token",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"book_id\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/members/{{member_id}}/borrow-book",
+            "description": "Harapan: 401 Unauthenticated."
+          }
+        },
+        {
+          "name": "PATCH return-book tanpa token",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "PATCH",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/members/{{member_id}}/return-book/1",
+            "description": "Harapan: 401 Unauthenticated."
+          }
+        }
+      ]
+    },
+    {
+      "name": "ADMIN",
+      "auth": {
+        "type": "bearer",
+        "bearer": [{ "key": "token", "value": "{{admin_token}}", "type": "string" }]
+      },
+      "item": [
+        {
+          "name": "Login admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.token) pm.collectionVariables.set('admin_token', body.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"admin@gmail.com\",\n    \"password\": \"11223344\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/auth/login",
+            "description": "Harapan: 200 dan token. Token tersimpan otomatis ke variable admin_token."
+          }
+        },
+        {
+          "name": "GET me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/auth/me",
+            "description": "Harapan: 200, role admin."
+          }
+        },
+        {
+          "name": "POST books (upload file)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.data && body.data.id) pm.collectionVariables.set('book_id', body.data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "title", "value": "Kungfu Panda", "type": "text" },
+                { "key": "author", "value": "He Who Must Not Be Named", "type": "text" },
+                { "key": "file_path", "type": "file", "src": [] }
+              ]
+            },
+            "url": "{{base_url}}/books",
+            "description": "Pilih gambar (jpg/jpeg/png/webp, maks 10 MB) pada key file_path. Harapan: 201, respons berisi file_path dan file_url. Buka file_url di browser."
+          }
+        },
+        {
+          "name": "POST books file bukan gambar",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "title", "value": "File Salah", "type": "text" },
+                { "key": "author", "value": "Penulis", "type": "text" },
+                { "key": "file_path", "type": "file", "src": [] }
+              ]
+            },
+            "url": "{{base_url}}/books",
+            "description": "Pilih file selain gambar (misalnya .pdf atau .txt). Harapan: 422."
+          }
+        },
+        {
+          "name": "POST books tanpa title",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "author", "value": "Penulis", "type": "text" }]
+            },
+            "url": "{{base_url}}/books",
+            "description": "Harapan: 422, Judul buku wajib diisi."
+          }
+        },
+        {
+          "name": "PATCH books (ganti file)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "_method", "value": "PATCH", "type": "text" },
+                { "key": "title", "value": "Kungfu Panda 2", "type": "text" },
+                { "key": "file_path", "type": "file", "src": [] }
+              ]
+            },
+            "url": "{{base_url}}/books/{{book_id}}",
+            "description": "Method POST dengan _method=PATCH, karena PHP tidak membaca file dari request PATCH. Harapan: 200, file_path berganti dan file lama terhapus."
+          }
+        },
+        {
+          "name": "PATCH books (judul saja)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Kungfu Panda 3\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/books/{{book_id}}",
+            "description": "Harapan: 200, file_path tetap."
+          }
+        },
+        {
+          "name": "GET members",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/members",
+            "description": "Harapan: 200."
+          }
+        },
+        {
+          "name": "POST borrow-book",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"book_id\": {{book_id}}\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/members/{{member_id}}/borrow-book",
+            "description": "Harapan: 200. Kirim ulang: 409 Buku sedang dipinjam."
+          }
+        },
+        {
+          "name": "GET member by id",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/members/{{member_id}}",
+            "description": "Harapan: 200, daftar books berisi buku yang dipinjam."
+          }
+        },
+        {
+          "name": "PATCH return-book",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/members/{{member_id}}/return-book/{{book_id}}",
+            "description": "Harapan: 200. Kirim ulang: 409."
+          }
+        },
+        {
+          "name": "DELETE books",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/books/{{book_id}}",
+            "description": "Harapan: 200, file di storage/app/public/books ikut terhapus. Jalankan paling akhir, setelah folder USER selesai."
+          }
+        }
+      ]
+    },
+    {
+      "name": "USER",
+      "auth": {
+        "type": "bearer",
+        "bearer": [{ "key": "token", "value": "{{user_token}}", "type": "string" }]
+      },
+      "item": [
+        {
+          "name": "Login user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.token) pm.collectionVariables.set('user_token', body.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"{{user_email}}\",\n    \"password\": \"{{user_password}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/auth/login",
+            "description": "Harapan: 200 dan token. Token tersimpan otomatis ke variable user_token."
+          }
+        },
+        {
+          "name": "GET me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/auth/me",
+            "description": "Harapan: 200, role user."
+          }
+        },
+        {
+          "name": "POST books sebagai user",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "title", "value": "Buku User", "type": "text" },
+                { "key": "author", "value": "User", "type": "text" }
+              ]
+            },
+            "url": "{{base_url}}/books",
+            "description": "Harapan: 403 Forbidden."
+          }
+        },
+        {
+          "name": "GET members sebagai user",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/members",
+            "description": "Harapan: 403 Forbidden."
+          }
+        },
+        {
+          "name": "POST borrow-book sebagai user",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"book_id\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/members/{{member_id}}/borrow-book",
+            "description": "Harapan: 403 Forbidden."
+          }
+        },
+        {
+          "name": "DELETE books sebagai user",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/books/{{book_id}}",
+            "description": "Harapan: 403 Forbidden."
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/auth/logout",
+            "description": "Harapan: 200."
+          }
+        },
+        {
+          "name": "GET me setelah logout",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/auth/me",
+            "description": "Harapan: 401, token yang sudah logout tidak bisa dipakai lagi."
+          }
+        }
+      ]
+    }
+  ]
+}

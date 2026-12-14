@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Buku - Perpustakaan</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">Perpustakaan</a>
+    <nav>
+      <a href="login.html" id="login-link" class="hidden">Login Admin</a>
+      <button type="button" id="logout-btn" class="link-button hidden">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="admin-panel" class="panel hidden">
+      <h2>Tambah Buku</h2>
+      <form id="book-form" novalidate>
+        <label for="title">Judul</label>
+        <input type="text" id="title" name="title" placeholder="Judul buku">
+        <small class="field-error" id="error-title"></small>
+
+        <label for="author">Penulis</label>
+        <input type="text" id="author" name="author" placeholder="Penulis">
+        <small class="field-error" id="error-author"></small>
+
+        <label for="file_path">Sampul (opsional)</label>
+        <input type="file" id="file_path" name="file_path" accept="image/*">
+        <small class="field-error" id="error-file_path"></small>
+
+        <button type="submit">Simpan</button>
+        <p class="form-message" id="form-message"></p>
+      </form>
+    </section>
+
+    <p id="guest-note" class="notice hidden">
+      Login sebagai admin untuk menambah atau menghapus buku.
+    </p>
+
+    <section>
+      <h1>Katalog Buku</h1>
+      <p id="status-message" class="status"></p>
+      <div id="book-list" class="book-grid"></div>
+      <div id="pagination" class="pagination"></div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/books.js"></script>
+</body>
+</html>
