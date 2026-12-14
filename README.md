@@ -55,6 +55,19 @@ Lalu buka http://127.0.0.1:5500.
 
 Akun admin: `admin@gmail.com` / `11223344` (dari `AdminSeeder`). Akun user dibuat lewat halaman Daftar Akun.
 
+## Postman
+
+Folder `backend/postman/` berisi collection dan dua environment:
+
+| Environment | `base_url` |
+|---|---|
+| `local.postman_environment.json` (Modul 6 - Local) | `http://127.0.0.1:8000/api` |
+| `production.postman_environment.json` (Modul 6 - Production) | `https://modul6-production.up.railway.app/api` |
+
+Import collection dan kedua environment, lalu pilih environment di pojok kanan atas Postman. Nilai `base_url` dari environment menimpa nilai di collection, jadi collection tidak perlu diedit saat pindah server.
+
+Di production, folder PUBLIC membuat akun `user@gmail.com` dan `cobaadmin@gmail.com` secara permanen, dan request upload perlu dipilihkan file lagi di tab Body.
+
 ## CORS
 
 `backend/config/cors.php` mengizinkan origin `http://127.0.0.1:5500`, `http://localhost:5500`, dan frontend production `https://modul6-frontend.vercel.app`. Jika frontend dijalankan di alamat lain, tambahkan alamatnya ke `allowed_origins`, lalu jalankan `php artisan config:clear`.
