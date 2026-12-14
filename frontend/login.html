@@ -3,18 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login Admin - Perpustakaan</title>
+  <title>Login - Perpustakaan</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="topbar">
     <a href="index.html" class="brand">Perpustakaan</a>
+    <nav aria-label="Navigasi utama">
+      <a href="index.html">Katalog</a>
+      <a href="register.html">Daftar Akun</a>
+    </nav>
   </header>
 
   <main class="container narrow">
     <section class="panel">
-      <h1>Login Admin</h1>
-      <p class="muted">Login sebagai admin untuk menambah dan menghapus buku.</p>
+      <h1>Login</h1>
+      <p class="muted">Masuk dengan akun admin atau akun user.</p>
 
       <form id="login-form" novalidate>
         <label for="email">Email</label>
@@ -29,9 +33,11 @@
         <p class="form-message error" id="login-message"></p>
       </form>
 
-      <a href="index.html" class="back-link">Kembali ke katalog</a>
+      <p class="switch-auth">Belum punya akun? <a href="register.html">Daftar sebagai user</a></p>
     </section>
   </main>
+
+  <footer class="site-footer narrow">Codelab Modul 6 Pemrograman Web, Laboratorium Informatika UMM</footer>
 
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>

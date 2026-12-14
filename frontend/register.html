@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Akun - Perpustakaan</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">Perpustakaan</a>
+    <nav aria-label="Navigasi utama">
+      <a href="index.html">Katalog</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="container narrow">
+    <section class="panel">
+      <h1>Daftar Akun</h1>
+      <p class="notice">Akun baru otomatis mendapat role <strong>user</strong>: bisa melihat katalog, tetapi tidak bisa menambah atau menghapus buku.</p>
+
+      <form id="register-form" novalidate>
+        <label for="name">Nama</label>
+        <input type="text" id="name" name="name" autocomplete="name">
+        <small class="field-error" id="error-name"></small>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email">
+        <small class="field-error" id="error-email"></small>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="new-password" aria-describedby="password-hint">
+        <small class="hint" id="password-hint">Minimal 8 karakter.</small>
+        <small class="field-error" id="error-password"></small>
+
+        <button type="submit">Daftar</button>
+        <p class="form-message error" id="register-message"></p>
+      </form>
+
+      <p class="switch-auth">Sudah punya akun? <a href="login.html">Login</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer narrow">Codelab Modul 6 Pemrograman Web, Laboratorium Informatika UMM</footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

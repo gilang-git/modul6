@@ -7,15 +7,26 @@ Frontend JavaScript murni yang terhubung ke REST API Laravel perpustakaan (lanju
 ```
 backend/    Laravel 12 REST API (lanjutan Codelab Modul 5), SQLite
 frontend/
-  index.html     Katalog buku, form tambah buku, tombol hapus
-  login.html     Login admin (token JWT disimpan di localStorage)
+  index.html     Katalog buku; form tambah buku dan tombol hapus hanya untuk admin
+  login.html     Login admin atau user (token, role, dan nama disimpan di localStorage)
+  register.html  Daftar akun baru (role user), lalu otomatis login
   css/style.css
   js/config.js   API_BASE_URL (satu-satunya tempat base URL)
-  js/api.js      apiFetch(), handleExpiredSession(), logout()
+  js/api.js      apiFetch(), login(), logout(), handleExpiredSession(), errorMessage()
   js/form.js     showFieldErrors(), clearFieldErrors()
-  js/books.js    getBooks(), submitBook(), deleteBook()
-  js/login.js    login()
+  js/books.js    getBooks(), submitBook(), deleteBook(), renderNavigation()
+  js/login.js    Form login
+  js/register.js Form daftar akun
 ```
+
+## Role
+
+| Role | Cara mendapatkan | Akses di frontend |
+|---|---|---|
+| admin | `AdminSeeder` | Melihat katalog, menambah buku, menghapus buku |
+| user | Halaman Daftar Akun (`register.html`) | Melihat katalog saja |
+
+Menyembunyikan form dan tombol hapus untuk user hanya untuk tampilan. Proteksi sebenarnya ada di backend (middleware `role:admin`), yang membalas 403 untuk user biasa.
 
 ## Deployment
 
@@ -42,7 +53,7 @@ python3 -m http.server 5500 --bind 127.0.0.1
 
 Lalu buka http://127.0.0.1:5500.
 
-Akun admin: `admin@gmail.com` / `11223344` (dari `AdminSeeder`).
+Akun admin: `admin@gmail.com` / `11223344` (dari `AdminSeeder`). Akun user dibuat lewat halaman Daftar Akun.
 
 ## CORS
 
@@ -55,5 +66,6 @@ Akun admin: `admin@gmail.com` / `11223344` (dari `AdminSeeder`).
 | GET | /api/books?page={n} | Tidak | Daftar buku (paginasi 10 per halaman) |
 | POST | /api/books | Ya (Bearer, admin) | Tambah buku (multipart, sampul opsional) |
 | DELETE | /api/books/{id} | Ya (Bearer, admin) | Hapus buku |
+| POST | /api/auth/register | Tidak | Daftar akun baru dengan role user |
 | POST | /api/auth/login | Tidak | Login, mengembalikan token JWT |
 | POST | /api/auth/logout | Ya (Bearer) | Mengakhiri sesi login |

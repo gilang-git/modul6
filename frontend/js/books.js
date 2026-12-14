@@ -24,9 +24,7 @@ async function getBooks(page = 1) {
     renderPagination(result.meta);
   } catch (error) {
     statusEl.className = 'status error';
-    statusEl.textContent = error instanceof TypeError
-      ? 'Gagal memuat data: tidak dapat terhubung ke server. Pastikan backend berjalan dan CORS sudah benar.'
-      : `Gagal memuat data: ${error.message}`;
+    statusEl.textContent = `Gagal memuat data: ${errorMessage(error)}`;
   }
 }
 
@@ -38,6 +36,9 @@ function renderBookCard(book) {
     const img = document.createElement('img');
     img.src = book.file_url;
     img.alt = `Sampul ${book.title}`;
+    img.width = 300;
+    img.height = 180;
+    img.loading = 'lazy';
     card.appendChild(img);
   }
 
@@ -125,7 +126,7 @@ async function submitBook(event) {
     } else if (error.status === 403) {
       messageEl.textContent = 'Kamu tidak punya akses admin untuk menambah buku.';
     } else {
-      messageEl.textContent = `Gagal menyimpan: ${error.message}`;
+      messageEl.textContent = `Gagal menyimpan: ${errorMessage(error)}`;
     }
   } finally {
     submitBtn.disabled = false;
@@ -150,7 +151,7 @@ async function deleteBook(bookId, button) {
       alert('Buku tidak ditemukan, mungkin sudah terhapus sebelumnya.');
       getBooks(currentMeta?.current_page ?? 1);
     } else {
-      alert(`Gagal menghapus: ${error.message}`);
+      alert(`Gagal menghapus: ${errorMessage(error)}`);
     }
     button.disabled = false;
     button.textContent = 'Hapus';
@@ -159,11 +160,19 @@ async function deleteBook(bookId, button) {
 
 function renderNavigation() {
   const loggedIn = Boolean(localStorage.getItem('token'));
+  const role = localStorage.getItem('userRole');
+  const roleNote = document.querySelector('#role-note');
 
-  document.querySelector('#login-link').classList.toggle('hidden', loggedIn);
-  document.querySelector('#logout-btn').classList.toggle('hidden', !loggedIn);
+  document.querySelector('#guest-nav').classList.toggle('hidden', loggedIn);
+  document.querySelector('#user-nav').classList.toggle('hidden', !loggedIn);
+  document.querySelector('#user-name').textContent = localStorage.getItem('userName') ?? '';
+  document.querySelector('#user-role').textContent = role ?? '';
   document.querySelector('#admin-panel').classList.toggle('hidden', !isAdmin());
-  document.querySelector('#guest-note').classList.toggle('hidden', isAdmin());
+
+  roleNote.classList.toggle('hidden', isAdmin());
+  roleNote.textContent = loggedIn
+    ? 'Kamu login sebagai user. Hanya admin yang dapat menambah atau menghapus buku.'
+    : 'Login sebagai admin untuk menambah atau menghapus buku.';
 }
 
 document.querySelector('#book-form').addEventListener('submit', submitBook);

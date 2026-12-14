@@ -9,15 +9,28 @@
 <body>
   <header class="topbar">
     <a href="index.html" class="brand">Perpustakaan</a>
-    <nav>
-      <a href="login.html" id="login-link" class="hidden">Login Admin</a>
-      <button type="button" id="logout-btn" class="link-button hidden">Logout</button>
+    <nav aria-label="Navigasi utama">
+      <div id="guest-nav" class="nav-group hidden">
+        <a href="login.html">Login</a>
+        <a href="register.html">Daftar Akun</a>
+      </div>
+      <div id="user-nav" class="nav-group hidden">
+        <span class="user-info">
+          <span id="user-name" class="user-name"></span>
+          <span id="user-role" class="role-chip"></span>
+        </span>
+        <button type="button" id="logout-btn" class="link-button">Logout</button>
+      </div>
     </nav>
   </header>
 
   <main class="container">
-    <section id="admin-panel" class="panel hidden">
-      <h2>Tambah Buku</h2>
+    <h1>Katalog Buku</h1>
+
+    <p id="role-note" class="notice hidden"></p>
+
+    <section id="admin-panel" class="panel hidden" aria-labelledby="add-book-heading">
+      <h2 id="add-book-heading">Tambah Buku</h2>
       <form id="book-form" novalidate>
         <label for="title">Judul</label>
         <input type="text" id="title" name="title" placeholder="Judul buku">
@@ -36,17 +49,15 @@
       </form>
     </section>
 
-    <p id="guest-note" class="notice hidden">
-      Login sebagai admin untuk menambah atau menghapus buku.
-    </p>
-
-    <section>
-      <h1>Katalog Buku</h1>
+    <section aria-labelledby="book-list-heading">
+      <h2 id="book-list-heading">Daftar Buku</h2>
       <p id="status-message" class="status"></p>
       <div id="book-list" class="book-grid"></div>
       <div id="pagination" class="pagination"></div>
     </section>
   </main>
+
+  <footer class="site-footer">Codelab Modul 6 Pemrograman Web, Laboratorium Informatika UMM</footer>
 
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>

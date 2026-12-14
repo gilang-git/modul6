@@ -37,9 +37,29 @@ async function apiFetch(endpoint, options = {}) {
   return response.json();
 }
 
+function errorMessage(error) {
+  return error instanceof TypeError
+    ? 'Tidak dapat terhubung ke server. Pastikan backend berjalan dan CORS sudah benar.'
+    : error.message;
+}
+
+async function login(email, password) {
+  const result = await apiFetch('/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ email, password }),
+  });
+
+  localStorage.setItem('token', result.token);
+  localStorage.setItem('userRole', result.user.role);
+  localStorage.setItem('userName', result.user.name);
+}
+
+function clearSession() {
+  ['token', 'userRole', 'userName'].forEach(key => localStorage.removeItem(key));
+}
+
 function handleExpiredSession() {
-  localStorage.removeItem('token');
-  localStorage.removeItem('userRole');
+  clearSession();
 
   alert('Sesi kamu telah berakhir, silakan login kembali.');
   window.location.href = 'login.html';
@@ -49,8 +69,7 @@ async function logout() {
   try {
     await apiFetch('/auth/logout', { method: 'POST' });
   } finally {
-    localStorage.removeItem('token');
-    localStorage.removeItem('userRole');
+    clearSession();
     window.location.href = 'login.html';
   }
 }
