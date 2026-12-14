@@ -17,6 +17,13 @@ frontend/
   js/login.js    login()
 ```
 
+## Deployment
+
+- Backend (Railway, root directory `backend`): https://modul6-production.up.railway.app/api
+- Frontend (Vercel, root directory `frontend`): https://modul6-frontend.vercel.app
+
+`frontend/js/config.js` mengarah ke backend production. Untuk development lokal, ganti `API_BASE_URL` menjadi `http://127.0.0.1:8000/api`.
+
 ## Menjalankan
 
 Backend:
@@ -39,7 +46,7 @@ Akun admin: `admin@gmail.com` / `11223344` (dari `AdminSeeder`).
 
 ## CORS
 
-`backend/config/cors.php` mengizinkan origin `http://127.0.0.1:5500` dan `http://localhost:5500`. Jika frontend dijalankan di alamat lain, tambahkan alamatnya ke `allowed_origins`, lalu jalankan `php artisan config:clear`.
+`backend/config/cors.php` mengizinkan origin `http://127.0.0.1:5500`, `http://localhost:5500`, dan frontend production `https://modul6-frontend.vercel.app`. Jika frontend dijalankan di alamat lain, tambahkan alamatnya ke `allowed_origins`, lalu jalankan `php artisan config:clear`.
 
 ## Endpoint yang dipakai
 
